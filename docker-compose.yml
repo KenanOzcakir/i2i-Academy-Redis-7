@@ -1,0 +1,21 @@
+# This file lets me start Redis and RedisInsight together with one command,
+# instead of running two separate "docker run" commands.
+# Run it with:  docker compose up -d
+
+services:
+
+  # The Redis database itself
+  redis:
+    image: redis:latest
+    container_name: my-redis
+    ports:
+      - "6379:6379"   # maps Redis default port to my machine
+
+  # RedisInsight - the web UI to view the data
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: my-redisinsight
+    ports:
+      - "5540:5540"   # web UI available at http://localhost:5540
+    depends_on:
+      - redis         # start Redis first

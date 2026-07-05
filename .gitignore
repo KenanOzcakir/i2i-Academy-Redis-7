@@ -1,0 +1,13 @@
+# Maven build output
+target/
+
+# Screenshots (kept local, not submitted to the repo)
+screenshots/
+
+# macOS
+.DS_Store
+
+# IDE files
+.idea/
+*.iml
+.vscode/
